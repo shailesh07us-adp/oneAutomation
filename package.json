@@ -1,0 +1,101 @@
+{
+  "name": "one-automation",
+  "version": "1.2.0",
+  "description": "Reusable Playwright baseline for OneQA feature-team repositories.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "one-automation": "./bin/one-automation.mjs"
+  },
+  "scripts": {
+    "ci:validate": "npm run format:check && npm run lint && npm run typecheck && npm run build && npm run pack:check",
+    "clean": "if exist dist rmdir /s /q dist",
+    "build": "tsc -p tsconfig.build.json",
+    "format": "node ./bin/one-automation.mjs format --write .",
+    "format:check": "node ./bin/one-automation.mjs format --check .",
+    "lint": "eslint . --max-warnings 0",
+    "lint:fix": "eslint . --max-warnings 0 --fix",
+    "registry:start": "npm --prefix ..\\local-npm-registry run start",
+    "publish:local": "npm publish --registry http://127.0.0.1:4874/ --userconfig .npmrc.publish --cache ..\\.npm-cache",
+    "typecheck": "tsc -p tsconfig.build.json --noEmit",
+    "pack:check": "npm pack --dry-run --cache ..\\.npm-cache"
+  },
+  "keywords": [
+    "playwright",
+    "typescript",
+    "oneqa",
+    "automation",
+    "framework",
+    "npm-package"
+  ],
+  "license": "ISC",
+  "type": "commonjs",
+  "publishConfig": {
+    "registry": "http://127.0.0.1:4874/"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "eslint.d.ts",
+    "eslint.config.mjs",
+    "hooks",
+    "lint-staged.config.mjs",
+    "prettier.config.mjs",
+    "prettier.ignore",
+    "tsconfig.base.json",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./fixtures": {
+      "types": "./dist/fixtures/base.fixture.d.ts",
+      "default": "./dist/fixtures/base.fixture.js"
+    },
+    "./playwright": {
+      "types": "./dist/playwright/create-oneqa-config.d.ts",
+      "default": "./dist/playwright/create-oneqa-config.js"
+    },
+    "./utils": {
+      "types": "./dist/utils/index.d.ts",
+      "default": "./dist/utils/index.js"
+    },
+    "./reporter": {
+      "types": "./dist/reporting/dashboard-reporter.d.ts",
+      "default": "./dist/reporting/dashboard-reporter.js"
+    },
+    "./eslint": {
+      "types": "./eslint.d.ts",
+      "default": "./eslint.config.mjs"
+    },
+    "./hooks/pre-commit": "./hooks/pre-commit",
+    "./lint-staged": "./lint-staged.config.mjs",
+    "./prettier": "./prettier.config.mjs",
+    "./tsconfig.base.json": "./tsconfig.base.json",
+    "./package.json": "./package.json"
+  },
+  "peerDependencies": {
+    "@playwright/test": "^1.58.2",
+    "eslint": "^9.0.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "@eslint/js": "^9.39.4",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-playwright": "^2.10.1",
+    "eslint-plugin-promise": "^7.2.1",
+    "globals": "^17.4.0",
+    "lint-staged": "^15.5.2",
+    "prettier": "^3.6.2",
+    "typescript-eslint": "^8.57.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.2",
+    "@types/node": "^25.5.0",
+    "eslint": "^9.39.4",
+    "eslint-plugin-import": "^2.32.0",
+    "typescript": "^5.9.3"
+  }
+}

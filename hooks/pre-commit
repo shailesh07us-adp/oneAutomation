@@ -1,0 +1,3 @@
+#!/usr/bin/env sh
+# Do not customize here. Inherit centralized pre-commit enforcement from the one-automation package.
+node ./node_modules/one-automation/bin/one-automation.mjs run-pre-commit

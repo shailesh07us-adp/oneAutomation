@@ -1,0 +1,57 @@
+name: Publish Package
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+  id-token: write
+
+concurrency:
+  group: one-automation-publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ONE_AUTOMATION_NPM_REGISTRY: ${{ vars.ONE_AUTOMATION_NPM_REGISTRY }}
+      NODE_AUTH_TOKEN: ${{ secrets.ONE_AUTOMATION_NPM_TOKEN }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate registry configuration
+        shell: bash
+        run: |
+          if [ -z "${ONE_AUTOMATION_NPM_REGISTRY}" ]; then
+            echo "::error::Set repository variable ONE_AUTOMATION_NPM_REGISTRY before publishing."
+            exit 1
+          fi
+          if [ -z "${NODE_AUTH_TOKEN}" ]; then
+            echo "::error::Set repository secret ONE_AUTOMATION_NPM_TOKEN before publishing."
+            exit 1
+          fi
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          registry-url: ${{ vars.ONE_AUTOMATION_NPM_REGISTRY }}
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate framework
+        run: npm run ci:validate
+
+      - name: Publish package
+        run: npm publish --registry "${ONE_AUTOMATION_NPM_REGISTRY}"
